@@ -1,0 +1,39 @@
+Algorithm SentenceAnalysis
+    // Declare counters
+    length := 0
+    words := 0
+    vowels := 0
+
+    // Read the first character
+    ReadChar(c)
+
+    // Loop until the period is reached
+    WHILE c ≠ '.' DO
+        length := length + 1
+
+        // Check for space to count words
+        IF c = ' ' THEN
+            words := words + 1
+        END_IF
+
+        // Check for vowels
+        IF c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u' OR
+           c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U' THEN
+            vowels := vowels + 1
+        END_IF
+
+        // Read the next character
+        ReadChar(c)
+    END_WHILE
+
+    // Count the last word (sentence ends with a period)
+    words := words + 1
+
+    // Include the period in length if needed
+    length := length + 1
+
+    // Output results
+    Write("Length of sentence: ", length)
+    Write("Number of words: ", words)
+    Write("Number of vowels: ", vowels)
+EndAlgorithm
